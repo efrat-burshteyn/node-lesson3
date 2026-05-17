@@ -10,14 +10,7 @@ class Employee{
 }
 const fs = require('fs');
 const fsPromise = require('node:fs/promises');
-fs.mkdir('employees-data',(err)=>{
-    if(err){
-        console.log(err.message)
-    }
-    else{
-        console.log(`the dir added succesfully`); 
-    }
-});
+
 const saveSycn=(emp)=>{
     try{
         fs.writeFileSync(`employees-data/${emp.name}.txt`,emp.toString())
@@ -28,7 +21,7 @@ const saveSycn=(emp)=>{
     }
 }
 const saveASycn=(emp)=>{
-    fs.writeFile(`employees-data/${emp.name}.txt`,emp.toString(),(err)=>{
+    fsPromise.writeFile(`employees-data/${emp.name}.txt`,emp.toString(),(err)=>{
            if(err){
         console.log(`error keep employee2 is not succesfully`);
     }
@@ -36,18 +29,10 @@ const saveASycn=(emp)=>{
         console.log(`keep employee2 succesfully`)
     }
     });
+}
 const savePromise=(emp)=>{
     return fs.writeFile(`employees-data/${emp.name}.txt`,emp.toString())
 }
-savePromise(emp)
-      .then(()=>{
-        console.log(`keep employee3 succesfully`)
-      })
-      .catch((err)=>{
-        console.log(`error!`,err.message);
-      });
-
-
     const addValue=(emp2)=>{
         const path=`employees-data/${emp2.name}.txt`
         fs.appendFile(path,'5',(err)=>{
@@ -58,12 +43,21 @@ savePromise(emp)
             }
         })
     }
+    const showNames=()=>{
+    try{
+   const names= fs.readdirSync('employees-data');
+    console.log(names)
+    }
+    catch(err){
+        console.log(`error!`, err.message)
+    }};
     module.exports={
         Employee,
         saveSycn,
         saveASycn,
         savePromise,
-        addValue
+        addValue,
+        showNames
     }
-}
+
 
