@@ -21,7 +21,7 @@ const saveSycn=(emp)=>{
     }
 }
 const saveASycn=(emp)=>{
-    fsPromise.writeFile(`employees-data/${emp.name}.txt`,emp.toString(),(err)=>{
+    fs.writeFile(`employees-data/${emp.name}.txt`,emp.toString(),(err)=>{
            if(err){
         console.log(`error keep employee2 is not succesfully`);
     }
@@ -31,7 +31,7 @@ const saveASycn=(emp)=>{
     });
 }
 const savePromise=(emp)=>{
-    return fs.writeFile(`employees-data/${emp.name}.txt`,emp.toString())
+    return fsPromise.writeFile(`employees-data/${emp.name}.txt`,emp.toString())
 }
     const addValue=(emp2)=>{
         const path=`employees-data/${emp2.name}.txt`
