@@ -26,3 +26,15 @@ const saveSycn=(emp)=>{
         console.log(`error keep employee1 is not succefully`);
     }
 }
+const saveASycn=(emp)=>{
+    fs.writeFile(`employees-data/${emp.name}.txt`,emp.toString(),(err)=>{
+           if(err){
+        console.log(`error keep employee2 is not succefully`);
+    }
+    else{
+        console.log(`keep employee2 succefully`)
+    }
+    });
+  
+
+}
