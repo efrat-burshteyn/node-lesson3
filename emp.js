@@ -58,6 +58,12 @@ savePromise(emp)
             }
         })
     }
-   
+    module.exports={
+        Employee,
+        saveSycn,
+        saveASycn,
+        savePromise,
+        addValue
+    }
 }
 
